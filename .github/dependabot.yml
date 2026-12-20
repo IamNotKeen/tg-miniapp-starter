@@ -4,15 +4,29 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: pip
     directory: /backend
     schedule:
       interval: monthly
+    versioning-strategy: increase-if-necessary
+    groups:
+      backend:
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: monthly
+    groups:
+      frontend:
+        patterns: ["*"]
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Node majors are switched by hand to the next LTS (even) release
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
