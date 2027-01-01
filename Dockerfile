@@ -7,7 +7,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # 2. the API serves the built files
-FROM python:3.12-slim
+FROM python:3.15-slim
 WORKDIR /app
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
